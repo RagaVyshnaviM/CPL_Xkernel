@@ -10,6 +10,10 @@ roundsRouter.get('/state', requireUser, async (req, res) => {
   res.json(await rounds.getState(req.ctx!.memberId));
 });
 
+roundsRouter.get('/admin/rounds', requireOrganiser, async (_req, res) => {
+  res.json(await withTx(rounds.overview));
+});
+
 roundsRouter.get('/admin/rounds/:code/readiness', requireOrganiser, async (req, res) => {
   const code = RoundCode.parse(req.params.code);
   res.json(await withTx((tx) => rounds.readiness(tx, code)));

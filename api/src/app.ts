@@ -5,6 +5,7 @@ import { meRouter } from './auth/me.ts';
 import { HttpError } from './errors.ts';
 import { registrationRouter } from './modules/registration/routes.ts';
 import { roundsRouter } from './modules/rounds/routes.ts';
+import { settingsRouter } from './modules/settings/routes.ts';
 
 /** Turns anything thrown into `{ error: { code, message } }` (SPEC section 9). */
 function known(error: unknown): HttpError | undefined {
@@ -45,6 +46,7 @@ export function createApp() {
   app.use('/api', meRouter);
   app.use('/api', roundsRouter);
   app.use('/api', registrationRouter);
+  app.use('/api', settingsRouter);
 
   app.use((_req, res) => {
     res.status(404).json({ error: { code: 'not_found', message: 'Not found' } } satisfies ApiError);

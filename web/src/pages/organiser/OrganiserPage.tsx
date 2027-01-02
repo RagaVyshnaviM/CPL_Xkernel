@@ -1,0 +1,29 @@
+import { useState } from 'react';
+import { ImportTeams } from '../registration/ImportTeams.tsx';
+import { RoundControl } from '../rounds/RoundControl.tsx';
+import { SettingsPage } from '../settings/SettingsPage.tsx';
+
+const screens = { Rounds: RoundControl, Settings: SettingsPage, Teams: ImportTeams };
+type Screen = keyof typeof screens;
+
+export function OrganiserPage() {
+  const [current, setCurrent] = useState<Screen>('Rounds');
+  const Current = screens[current];
+  return (
+    <>
+      <nav className="flex gap-2 border-t border-gray-300 pt-4">
+        {(Object.keys(screens) as Screen[]).map((screen) => (
+          <button
+            key={screen}
+            aria-current={screen === current ? 'page' : undefined}
+            onClick={() => setCurrent(screen)}
+            className="rounded border border-gray-400 px-3 py-1 aria-[current]:bg-blue-700 aria-[current]:text-white"
+          >
+            {screen}
+          </button>
+        ))}
+      </nav>
+      <Current />
+    </>
+  );
+}

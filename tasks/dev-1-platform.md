@@ -75,9 +75,9 @@ Main deploys automatically to Vercel and Render, connected to Supabase.
 
 ### P8. Settings and round control screens
 `/admin/settings` for every setting in SPEC section 7, including the cards, shop and round durations. A round control screen with readiness checks, clock, pause, extra time and judging queue.
-- [ ] Undecided settings are clearly marked, and each setting locks when its round starts
-- [ ] The control screen shows what blocks the next round and why
-- [ ] Closing a round asks for confirmation
+- [x] Undecided settings are clearly marked, and each setting locks when its round starts
+- [x] The control screen shows what blocks the next round and why
+- [x] Closing a round asks for confirmation
 
 **Check:** an organiser who hasn't seen the screen can start, pause and resume a round.
 **Needs:** P4. **Size:** medium
@@ -92,7 +92,7 @@ Main deploys automatically to Vercel and Render, connected to Supabase.
 
 ### P10. Event-day setup and guide
 Final hosting settings and `docs/event-day.md`: a checklist for the day before, a running order, and what to do when something breaks.
-- [ ] Supabase sign-in limit raised and login sessions set to 12 hours (a longer `jwt_expiry` also keeps signed-out tokens valid that long)
+- [ ] Supabase sign-in limit raised and login sessions set to 12 hours. Password logins count against the **token** limit (`token_refresh` locally), not "sign-ups and sign-ins". A longer `jwt_expiry` also keeps signed-out tokens valid that long
 - [ ] Database backup taken and a restore tried
 - [ ] The guide covers Judge0 down, API down, venue network down and a wrong purse
 

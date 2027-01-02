@@ -1,4 +1,4 @@
-import { RoundCode, roundNames, type RoundStatus, type State } from '@cpl/shared';
+import { RoundCode, roundNames, type RoundsOverview, type RoundStatus, type State } from '@cpl/shared';
 import { audit } from '../../db/audit.ts';
 import { pool } from '../../db/pool.ts';
 import type { Tx } from '../../db/tx.ts';
@@ -273,4 +273,24 @@ export async function grantExtraTime(
     after: { round: code, seconds },
   });
   notify(tx, `team:${member.rows[0].team_id}`, 'round');
+}
+
+/** What the round control screen shows besides the readiness checks. */
+export async function overview(tx: Tx): Promise<RoundsOverview> {
+  const label = `t.code || ' · ' || u.display_name`;
+  const people = `team_members m join users u on u.id = m.user_id join teams t on t.id = m.team_id`;
+  const rounds = await tx.query<RoundsOverview['rounds'][number]>('select code, status from rounds order by position');
+  const extraTime = await tx.query<RoundsOverview['extraTime'][number]>(
+    `select e.round_code as round, ${label} as member, e.seconds
+       from extra_time e join ${people} on m.id = e.member_id order by e.round_code, 2`,
+  );
+  const members = await tx.query<RoundsOverview['members'][number]>(
+    `select m.id, ${label} as label from ${people} where t.withdrawn_at is null order by 2`,
+  );
+  const queue = await tx.query<RoundsOverview['queue']>(
+    `select count(*) filter (where status in ('queued', 'judging'))::int as waiting,
+            count(*) filter (where status = 'judge_error')::int as failed
+       from submissions where kind = 'submit'`,
+  );
+  return { rounds: rounds.rows, extraTime: extraTime.rows, members: members.rows, queue: queue.rows[0]! };
 }

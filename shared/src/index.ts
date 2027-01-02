@@ -65,3 +65,32 @@ export const Slip = z.object({
 });
 export type Slip = z.infer<typeof Slip>;
 export const ImportResult = z.object({ slips: z.array(Slip) });
+
+export const languageNames: Record<number, string> = { 50: 'C', 54: 'C++', 62: 'Java', 71: 'Python 3' };
+
+export const SettingValue = z.union([z.number(), z.array(z.number()), z.null()]);
+export type SettingValue = z.infer<typeof SettingValue>;
+
+export const Setting = z.object({
+  key: z.string(),
+  group: z.string(),
+  label: z.string(),
+  kind: z.enum(['money', 'int', 'decimal', 'minutes', 'languages']),
+  value: SettingValue,
+  /** What an empty value means. Without it, a value is required. */
+  empty: z.enum(['undecided', 'no limit']).nullable(),
+  undecided: z.boolean(),
+  locked: z.boolean(),
+});
+export type Setting = z.infer<typeof Setting>;
+export const Settings = z.array(Setting);
+export const SettingsChange = z.object({ changes: z.record(z.string(), SettingValue) });
+
+export const RoundsOverview = z.object({
+  rounds: z.array(z.object({ code: RoundCode, status: RoundStatus })),
+  extraTime: z.array(z.object({ round: RoundCode, member: z.string(), seconds: z.number() })),
+  members: z.array(z.object({ id: z.uuid(), label: z.string() })),
+  queue: z.object({ waiting: z.number(), failed: z.number() }),
+});
+export type RoundsOverview = z.infer<typeof RoundsOverview>;
+export const Checks = z.array(z.object({ label: z.string(), level: z.enum(['ok', 'warning', 'blocked']) }));

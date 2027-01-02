@@ -1,19 +1,9 @@
 import { execSync } from 'node:child_process';
 import { expect, test, type APIRequestContext } from '@playwright/test';
-import pg from 'pg';
+import { resetRounds } from './db.ts';
 
 // Resets the rounds of the LOCAL database.
 const password = 'cpl-local-test';
-
-async function resetRounds() {
-  const db = new pg.Client({ connectionString: 'postgresql://postgres:postgres@127.0.0.1:54322/postgres' });
-  await db.connect();
-  await db.query('delete from extra_time');
-  await db.query(
-    `update rounds set status = 'pending', started_at = null, ends_at = null, remaining_ms = null, closed_at = null`,
-  );
-  await db.end();
-}
 
 async function organiser(request: APIRequestContext) {
   const login = await request.post('http://127.0.0.1:54321/auth/v1/token?grant_type=password', {
@@ -30,8 +20,8 @@ async function organiser(request: APIRequestContext) {
 }
 
 test.beforeAll(() => void execSync('npm run accounts', { stdio: 'inherit' }));
-test.beforeEach(resetRounds);
-test.afterAll(resetRounds);
+test.beforeEach(() => resetRounds());
+test.afterAll(() => resetRounds());
 
 test('a member sees the round start, pause and resume without reloading', async ({ page, request }) => {
   await page.goto('/');

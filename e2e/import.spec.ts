@@ -25,6 +25,7 @@ test.afterAll(async () => {
 test('an organiser imports a file, and a login from the slips works', async ({ page }) => {
   await page.goto('/');
   await signIn(page, 'organiser', 'cpl-local-test');
+  await page.getByRole('button', { name: 'Teams' }).click();
   const chooser = page.getByLabel(/CSV file/);
 
   await chooser.setInputFiles(csv(`${code},Team ${code},,yes`));
