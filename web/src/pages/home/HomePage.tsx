@@ -5,6 +5,7 @@ import { useClock } from '../../lib/clock.ts';
 import { formatClock } from '../../lib/countdown.ts';
 import { useLive } from '../../lib/socket.ts';
 import { supabase } from '../../lib/supabase.ts';
+import { ImportTeams } from '../registration/ImportTeams.tsx';
 
 function roleName(me: Me) {
   if (me.role === 'super_admin') return 'Super Admin';
@@ -47,6 +48,7 @@ export function HomePage() {
       <button onClick={() => supabase.auth.signOut({ scope: 'local' })} className="rounded border border-gray-400 px-3 py-1">
         Sign out
       </button>
+      {me && me.role !== 'participant' && <ImportTeams />}
     </main>
   );
 }

@@ -51,3 +51,17 @@ export type State = z.infer<typeof State>;
 /** The member's total extra time for the round; sending it again changes nothing. */
 export const ExtraTime = z.object({ memberId: z.uuid(), seconds: z.int().min(1).max(7200) });
 export const CloseRound = z.object({ confirmJudgeErrors: z.boolean().default(false) });
+
+export const ImportFile = z.object({ csv: z.string() });
+
+/** One printed login. The password exists only here; it is not stored. */
+export const Slip = z.object({
+  teamCode: z.string(),
+  teamName: z.string(),
+  memberName: z.string(),
+  isTeamAdmin: z.boolean(),
+  loginCode: z.string(),
+  password: z.string(),
+});
+export type Slip = z.infer<typeof Slip>;
+export const ImportResult = z.object({ slips: z.array(Slip) });

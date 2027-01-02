@@ -57,9 +57,9 @@ Main deploys automatically to Vercel and Render, connected to Supabase.
 
 ### P6. CSV import and login slips
 `POST /admin/import` checks the whole file, then creates teams, members and accounts. The organiser downloads printable login slips once.
-- [ ] A 40-team file imports, and every login on the slips works
-- [ ] Any bad row rejects the whole file and names the line: duplicate team, two Team Admins, too many members, missing name
-- [ ] If account creation fails partway, no half-imported teams are left behind
+- [x] A 40-team file imports, and every login on the slips works
+- [x] Any bad row rejects the whole file and names the line: duplicate team, two Team Admins, too many members, missing name
+- [x] If account creation fails partway, no half-imported teams are left behind
 
 **Check:** import a good file and one bad file for each error.
 **Needs:** P3. **Size:** medium
