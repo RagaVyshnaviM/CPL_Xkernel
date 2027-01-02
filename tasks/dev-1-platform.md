@@ -17,9 +17,9 @@ Private GitHub repository with the three workspaces (`web`, `api`, `shared`), th
 
 ### P2. Logins and permissions
 Login page, `GET /me`, the four route guards, and a script that creates test accounts for two teams and an organiser.
-- [ ] Organiser, Team Admin and member can each sign in and see the right role
-- [ ] Each guard refuses the wrong role, a disabled account and a missing or expired login
-- [ ] The login page retries by itself when Supabase says there are too many attempts
+- [x] Organiser, Team Admin and member can each sign in and see the right role
+- [x] Each guard refuses the wrong role, a disabled account and a missing or expired login
+- [x] The login page retries by itself when Supabase says there are too many attempts
 
 **Check:** database tests cover every guard and role combination.
 **Needs:** P1. **Size:** medium
@@ -49,6 +49,7 @@ Main deploys automatically to Vercel and Render, connected to Supabase.
 - [ ] Login and live updates work on the public address
 - [ ] The Supabase Data API and public sign-up are switched off
 - [ ] Secrets exist only in the hosting settings
+- [ ] The API verifies TLS to the database (Supabase CA certificate, "Enforce SSL" on), and "require current password" is on
 
 **Check:** sign in from a phone hotspot and from the college network.
 **Needs:** P3. **Size:** small
@@ -90,7 +91,7 @@ Main deploys automatically to Vercel and Render, connected to Supabase.
 
 ### P10. Event-day setup and guide
 Final hosting settings and `docs/event-day.md`: a checklist for the day before, a running order, and what to do when something breaks.
-- [ ] Supabase sign-in limit raised and login sessions set to 12 hours
+- [ ] Supabase sign-in limit raised and login sessions set to 12 hours (a longer `jwt_expiry` also keeps signed-out tokens valid that long)
 - [ ] Database backup taken and a restore tried
 - [ ] The guide covers Judge0 down, API down, venue network down and a wrong purse
 

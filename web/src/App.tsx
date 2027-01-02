@@ -1,20 +1,18 @@
-import { Health } from '@cpl/shared';
+import type { Session } from '@supabase/supabase-js';
 import { useEffect, useState } from 'react';
+import { supabase } from './lib/supabase.ts';
+import { HomePage } from './pages/home/HomePage.tsx';
+import { LoginPage } from './pages/login/LoginPage.tsx';
 
 export function App() {
-  const [status, setStatus] = useState('Connecting to the API');
+  // undefined while the saved login is being read
+  const [session, setSession] = useState<Session | null>();
 
   useEffect(() => {
-    fetch('/api/health')
-      .then((res) => res.json())
-      .then((body) => setStatus(Health.safeParse(body).success ? 'API connected' : 'API error'))
-      .catch(() => setStatus('API not reachable'));
+    const { data } = supabase.auth.onAuthStateChange((_event, next) => setSession(next));
+    return () => data.subscription.unsubscribe();
   }, []);
 
-  return (
-    <main className="p-8">
-      <h1 className="text-2xl font-bold">Coding Premier League</h1>
-      <p role="status">{status}</p>
-    </main>
-  );
+  if (session === undefined) return null;
+  return session ? <HomePage key={session.user.id} /> : <LoginPage />;
 }

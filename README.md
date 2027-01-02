@@ -21,7 +21,7 @@ npx supabase start
 npm run dev
 ```
 
-Open <http://localhost:5173>. It should say **API connected**.
+Open <http://localhost:5173> to see the login page. In another terminal, `npm run accounts` creates test logins (organiser, super admin and two teams) and prints their password.
 
 The first `npx supabase start` downloads several gigabytes, so do it on a good connection.
 
@@ -32,6 +32,7 @@ The first `npx supabase start` downloads several gigabytes, so do it on a good c
 | Local database | `npx supabase start`, and `npx supabase stop` when done |
 | Reset database | `npx supabase db reset` |
 | Run web and API | `npm run dev` |
+| Test logins (local only) | `npm run accounts` |
 | Type check | `npm run typecheck` |
 | Lint | `npm run lint` |
 | Unit and database tests (needs the database) | `npm test` |

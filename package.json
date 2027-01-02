@@ -17,7 +17,8 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "load": "node -e \"console.error('Load test not written yet (task C9)'); process.exit(1)\"",
-    "build": "npm run build -w web"
+    "build": "npm run build -w web",
+    "accounts": "node api/src/auth/test-accounts.ts"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",
