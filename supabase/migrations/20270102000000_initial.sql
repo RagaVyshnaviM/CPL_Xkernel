@@ -1,5 +1,4 @@
--- CPL Platform: proposed Build 1 schema.
--- Becomes the first file in supabase/migrations/ once SPEC.md is approved.
+-- CPL Platform: Build 1 schema. Never edit this file; add a new migration instead.
 -- All money is whole rupees (bigint). 1 lakh = 100000.
 
 -- ---------------------------------------------------------------- types

@@ -7,7 +7,7 @@ You build what everyone else stands on, so P1 to P4 come before anything else. R
 ## Stage 1: Set up
 
 ### P1. Project skeleton
-Private GitHub repository with the three workspaces (`web`, `api`, `shared`), the commands from SPEC section 11, and automatic checks on every merge. `docs/schema.sql` becomes the first migration.
+Private GitHub repository with the three workspaces (`web`, `api`, `shared`), the commands from SPEC section 11, and automatic checks on every merge. The schema is the first migration.
 - [ ] A new laptop goes from clone to running app with the README alone
 - [ ] `npm run typecheck`, `lint`, `test` and `build` all pass, locally and on GitHub
 - [ ] `npx supabase db reset` creates all 30 tables

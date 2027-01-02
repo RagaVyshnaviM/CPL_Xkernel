@@ -2,7 +2,7 @@
 
 **Status:** draft, waiting for approval. Written 30 December 2026.
 
-This is the build document. It combines the original CPL specification with the decisions in [docs/intent/cpl-platform.md](docs/intent/cpl-platform.md). The database is defined in [docs/schema.sql](docs/schema.sql).
+This is the build document. It combines the original CPL specification with the decisions in [docs/intent/cpl-platform.md](docs/intent/cpl-platform.md). The database is defined in [supabase/migrations/](supabase/migrations/).
 
 Items marked **[A]** are assumptions made while writing this spec. They are collected in [section 14](#14-assumptions-to-confirm) for approval.
 
@@ -262,7 +262,7 @@ A bucket has enough questions when it holds at least *largest team ÷ X*, rounde
 
 ## 8. Database
 
-[docs/schema.sql](docs/schema.sql) has 30 tables. It was loaded into a test PostgreSQL, where 25 checks passed, including both worked examples above.
+[supabase/migrations/](supabase/migrations/) has 30 tables. It was loaded into a test PostgreSQL, where 25 checks passed, including both worked examples above.
 
 | Area | Tables |
 |---|---|
@@ -373,7 +373,7 @@ shared/                 Zod schemas and types
 supabase/migrations/    SQL migrations
 e2e/                    Playwright tests
 load/                   Load test for 160 users
-docs/                   Intent, schema, event-day guide
+docs/                   Intent, event-day guide
 ```
 
 | Task | Command |
