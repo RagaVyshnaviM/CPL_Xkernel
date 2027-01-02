@@ -10,7 +10,7 @@ You build what everyone else stands on, so P1 to P4 come before anything else. R
 Private GitHub repository with the three workspaces (`web`, `api`, `shared`), the commands from SPEC section 11, and automatic checks on every merge. The schema is the first migration.
 - [ ] A new laptop goes from clone to running app with the README alone
 - [ ] `npm run typecheck`, `lint`, `test` and `build` all pass, locally and on GitHub
-- [ ] `npx supabase db reset` creates all 30 tables
+- [x] `npx supabase db reset` creates all 30 tables
 
 **Check:** another developer follows the README on their own laptop.
 **Needs:** nothing. **Size:** medium

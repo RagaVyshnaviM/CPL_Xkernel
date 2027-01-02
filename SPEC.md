@@ -1,6 +1,6 @@
 # Spec: CPL Platform, Build 1
 
-**Status:** draft, waiting for approval. Written 30 December 2026.
+**Status:** approved 2 January 2027. Written 30 December 2026.
 
 This is the build document. It combines the original CPL specification with the decisions in [docs/intent/cpl-platform.md](docs/intent/cpl-platform.md). The database is defined in [supabase/migrations/](supabase/migrations/).
 
