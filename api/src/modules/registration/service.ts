@@ -1,16 +1,12 @@
-import { randomInt } from 'node:crypto';
 import { loginEmail, type Slip } from '@cpl/shared';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { newPassword } from '../../auth/password.ts';
 import { audit } from '../../db/audit.ts';
 import { pool } from '../../db/pool.ts';
 import { withTx, type Tx } from '../../db/tx.ts';
 import { HttpError } from '../../errors.ts';
 import { notify } from '../../realtime/io.ts';
 import { checkFile, type ImportTeam } from './rules.ts';
-
-// No 0/o, 1/l/i: these are typed from a printed slip.
-const LETTERS = 'abcdefghjkmnpqrstuvwxyz23456789';
-const newPassword = () => Array.from({ length: 8 }, () => LETTERS[randomInt(LETTERS.length)]).join('');
 
 // ponytail: one flag in memory, enough for the single API instance the spec runs.
 let importing = false;

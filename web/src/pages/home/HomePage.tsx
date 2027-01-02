@@ -48,7 +48,7 @@ export function HomePage() {
       <button onClick={() => supabase.auth.signOut({ scope: 'local' })} className="rounded border border-gray-400 px-3 py-1">
         Sign out
       </button>
-      {me && me.role !== 'participant' && <OrganiserPage />}
+      {me && me.role !== 'participant' && <OrganiserPage superAdmin={me.role === 'super_admin'} />}
     </main>
   );
 }

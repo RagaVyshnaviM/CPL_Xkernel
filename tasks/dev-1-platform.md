@@ -50,6 +50,7 @@ Main deploys automatically to Vercel and Render, connected to Supabase.
 - [ ] The Supabase Data API and public sign-up are switched off
 - [ ] Secrets exist only in the hosting settings
 - [ ] `NODE_ENV=production` is set on Render (it stops a round closing without settlement)
+- [ ] The first Super Admin account exists on the hosted project (the screen can only create organisers)
 - [ ] The API verifies TLS to the database (Supabase CA certificate, "Enforce SSL" on), and "require current password" is on
 
 **Check:** sign in from a phone hotspot and from the college network.
@@ -84,8 +85,8 @@ Main deploys automatically to Vercel and Render, connected to Supabase.
 
 ### P9. Audit log and organiser accounts
 `GET /admin/audit` and `/admin/organisers`.
-- [ ] Every organiser action shows who, what, when and the change
-- [ ] Only a Super Admin can create or disable organisers, and disabling takes effect at once (close their live connections too; rooms are only set when a socket connects)
+- [x] Every organiser action shows who, what, when and the change
+- [x] Only a Super Admin can create or disable organisers, and disabling takes effect at once (close their live connections too; rooms are only set when a socket connects)
 
 **Check:** do one action on every organiser screen and find each in the log.
 **Needs:** P3. **Size:** small

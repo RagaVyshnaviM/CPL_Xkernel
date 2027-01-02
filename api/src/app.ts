@@ -3,6 +3,7 @@ import express, { type ErrorRequestHandler, type RequestHandler } from 'express'
 import { z, ZodError } from 'zod';
 import { meRouter } from './auth/me.ts';
 import { HttpError } from './errors.ts';
+import { adminRouter } from './modules/admin/routes.ts';
 import { registrationRouter } from './modules/registration/routes.ts';
 import { roundsRouter } from './modules/rounds/routes.ts';
 import { settingsRouter } from './modules/settings/routes.ts';
@@ -47,6 +48,7 @@ export function createApp() {
   app.use('/api', roundsRouter);
   app.use('/api', registrationRouter);
   app.use('/api', settingsRouter);
+  app.use('/api', adminRouter);
 
   app.use((_req, res) => {
     res.status(404).json({ error: { code: 'not_found', message: 'Not found' } } satisfies ApiError);

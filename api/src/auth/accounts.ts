@@ -1,7 +1,7 @@
 import { execSync } from 'node:child_process';
 import { loginEmail, type Role } from '@cpl/shared';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import { pool } from '../db/pool.ts';
+import { withTx, type Tx } from '../db/tx.ts';
 
 export interface NewAccount {
   loginCode: string;
@@ -22,8 +22,15 @@ export function localAdmin() {
   return { admin, env };
 }
 
-/** Creates the login and its rows. If the rows fail, the login is removed again. */
-export async function createAccount(admin: SupabaseClient, account: NewAccount): Promise<string> {
+/**
+ * Creates the login and its rows. If the rows fail, the login is removed again.
+ * `also` runs in the same transaction, for the audit entry.
+ */
+export async function createAccount(
+  admin: SupabaseClient,
+  account: NewAccount,
+  also?: (tx: Tx, userId: string) => Promise<void>,
+): Promise<string> {
   const { data, error } = await admin.auth.admin.createUser({
     email: loginEmail(account.loginCode),
     password: account.password,
@@ -32,30 +39,26 @@ export async function createAccount(admin: SupabaseClient, account: NewAccount):
   if (error) throw error;
   const id = data.user.id;
 
-  let db;
   try {
-    db = await pool.connect();
-    await db.query('begin');
-    await db.query('insert into users (id, role, login_code, display_name) values ($1, $2, $3, $4)', [
-      id,
-      account.role,
-      account.loginCode.trim().toLowerCase(),
-      account.name,
-    ]);
-    if (account.teamId) {
-      await db.query('insert into team_members (team_id, user_id, is_team_admin) values ($1, $2, $3)', [
-        account.teamId,
+    await withTx(async (tx) => {
+      await tx.query('insert into users (id, role, login_code, display_name) values ($1, $2, $3, $4)', [
         id,
-        account.isTeamAdmin ?? false,
+        account.role,
+        account.loginCode.trim().toLowerCase(),
+        account.name,
       ]);
-    }
-    await db.query('commit');
-    return id;
+      if (account.teamId) {
+        await tx.query('insert into team_members (team_id, user_id, is_team_admin) values ($1, $2, $3)', [
+          account.teamId,
+          id,
+          account.isTeamAdmin ?? false,
+        ]);
+      }
+      await also?.(tx, id);
+    });
   } catch (cause) {
-    await db?.query('rollback').catch(() => {}); // a dead connection must not stop the clean-up
     await admin.auth.admin.deleteUser(id);
     throw cause;
-  } finally {
-    db?.release();
   }
+  return id;
 }

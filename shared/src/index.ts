@@ -94,3 +94,29 @@ export const RoundsOverview = z.object({
 });
 export type RoundsOverview = z.infer<typeof RoundsOverview>;
 export const Checks = z.array(z.object({ label: z.string(), level: z.enum(['ok', 'warning', 'blocked']) }));
+
+export const AuditLog = z.array(
+  z.object({
+    id: z.number(),
+    createdAt: z.string(),
+    actor: z.string().nullable(), // null when the system acted
+    action: z.string(),
+    entity: z.string(),
+    target: z.string().nullable(),
+    before: z.unknown(),
+    after: z.unknown(),
+    reason: z.string().nullable(),
+  }),
+);
+export type AuditLog = z.infer<typeof AuditLog>;
+
+export const Organisers = z.array(
+  z.object({ id: z.uuid(), loginCode: z.string(), name: z.string(), role: Role, disabled: z.boolean() }),
+);
+export type Organisers = z.infer<typeof Organisers>;
+export const NewOrganiser = z.object({
+  loginCode: z.string().trim().regex(/^[A-Za-z0-9_-]{3,30}$/, 'use 3 to 30 letters, digits, - or _'),
+  name: z.string().trim().min(1).max(80),
+});
+export const NewPassword = z.object({ password: z.string() });
+export const OrganiserChange = z.object({ disabled: z.boolean() });

@@ -17,6 +17,7 @@ export function attachRealtime(server: HttpServer): Server {
     try {
       const ctx = await authenticate(socket.handshake.auth.token as unknown);
       await socket.join('public');
+      await socket.join(`user:${ctx.userId}`);
       if (ctx.teamId) await socket.join(`team:${ctx.teamId}`);
       if (ctx.role !== 'participant') await socket.join('organisers');
       next();
@@ -33,4 +34,9 @@ export function attachRealtime(server: HttpServer): Server {
 export function notify(tx: Tx, room: Room, topic: Topic): void {
   // Organisers receive everything. A socket in both rooms still gets one message.
   onCommit(tx, () => io?.to([room, 'organisers']).emit('changed', { topic }));
+}
+
+/** Closes a disabled person's live connections, once the transaction is saved. */
+export function disconnectUser(tx: Tx, userId: string): void {
+  onCommit(tx, () => io?.in(`user:${userId}`).disconnectSockets(true));
 }
