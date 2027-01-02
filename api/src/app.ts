@@ -1,8 +1,9 @@
 import type { ApiError, Health } from '@cpl/shared';
-import express, { type ErrorRequestHandler } from 'express';
+import express, { type ErrorRequestHandler, type RequestHandler } from 'express';
 import { z, ZodError } from 'zod';
 import { meRouter } from './auth/me.ts';
 import { HttpError } from './errors.ts';
+import { roundsRouter } from './modules/rounds/routes.ts';
 
 /** Turns anything thrown into `{ error: { code, message } }` (SPEC section 9). */
 function known(error: unknown): HttpError | undefined {
@@ -21,6 +22,16 @@ export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
   res.status(status).json({ error: { code, message } } satisfies ApiError);
 };
 
+// The time is taken after the body has arrived. Stamping on the headers would let someone send
+// them before a deadline and the code long after it.
+export const readBody: RequestHandler[] = [
+  express.json(), // default limit 100 kB, enough for any submission
+  (req, _res, next) => {
+    req.receivedAt = performance.now();
+    next();
+  },
+];
+
 export function createApp() {
   const app = express();
 
@@ -29,8 +40,9 @@ export function createApp() {
     res.json({ ok: true } satisfies Health);
   });
 
-  app.use(express.json()); // default limit 100 kB, enough for any submission
+  app.use(readBody);
   app.use('/api', meRouter);
+  app.use('/api', roundsRouter);
 
   app.use((_req, res) => {
     res.status(404).json({ error: { code: 'not_found', message: 'Not found' } } satisfies ApiError);

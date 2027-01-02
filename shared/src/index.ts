@@ -27,3 +27,27 @@ export type Me = z.infer<typeof Me>;
 /** What a live message says has changed. The browser then fetches it through the API. */
 export type Topic = 'round' | 'leaderboard' | 'purse' | 'team' | 'submission' | 'workspace' | 'oracle';
 export const SOCKET_PATH = '/api/socket.io';
+
+export const RoundCode = z.enum(['round1', 'auction', 'betting', 'round2', 'finale']);
+export type RoundCode = z.infer<typeof RoundCode>;
+export const roundNames: Record<RoundCode, string> = {
+  round1: 'Round 1',
+  auction: 'Auction',
+  betting: 'Betting',
+  round2: 'Round 2',
+  finale: 'Finale',
+};
+
+export const RoundStatus = z.enum(['pending', 'running', 'paused', 'closed']);
+export type RoundStatus = z.infer<typeof RoundStatus>;
+
+/** `GET /state`. `timeLeftMs` is the caller's own time, extra time included. */
+export const State = z.object({
+  serverTime: z.string(),
+  round: z.object({ code: RoundCode, status: RoundStatus, timeLeftMs: z.number() }).nullable(),
+});
+export type State = z.infer<typeof State>;
+
+/** The member's total extra time for the round; sending it again changes nothing. */
+export const ExtraTime = z.object({ memberId: z.uuid(), seconds: z.int().min(1).max(7200) });
+export const CloseRound = z.object({ confirmJudgeErrors: z.boolean().default(false) });

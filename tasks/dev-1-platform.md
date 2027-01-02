@@ -37,9 +37,9 @@ Login page, `GET /me`, the four route guards, and a script that creates test acc
 
 ### P4. Round clock
 `GET /state`, `assertCanAct`, `registerRound`, readiness, start, pause, resume, close and extra time, plus the browser countdown that follows server time. Close runs the round owner's settlement in the same transaction.
-- [ ] After pause, API restart and resume, the time left is unchanged
-- [ ] Close is refused before the last deadline or while submissions wait to be judged. Any flagged as judge errors are listed and need confirming
-- [ ] If settlement fails, the round stays open and nothing changes
+- [x] After pause, API restart and resume, the time left is unchanged
+- [x] Close is refused before the last deadline or while submissions wait to be judged. Any flagged as judge errors are listed and need confirming
+- [x] If settlement fails, the round stays open and nothing changes
 
 **Check:** tests for two starts at once, an action sent at the same moment as a pause, and extra time for one member and for a finale team.
 **Needs:** P3. **Size:** medium, high risk
@@ -49,6 +49,7 @@ Main deploys automatically to Vercel and Render, connected to Supabase.
 - [ ] Login and live updates work on the public address
 - [ ] The Supabase Data API and public sign-up are switched off
 - [ ] Secrets exist only in the hosting settings
+- [ ] `NODE_ENV=production` is set on Render (it stops a round closing without settlement)
 - [ ] The API verifies TLS to the database (Supabase CA certificate, "Enforce SSL" on), and "require current password" is on
 
 **Check:** sign in from a phone hotspot and from the college network.

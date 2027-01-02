@@ -89,7 +89,8 @@ type Topic = 'round' | 'leaderboard' | 'purse' | 'team' | 'submission' | 'worksp
 
 // Refuses if the round isn't running or this member's time is up.
 // Holds the round steady until the transaction ends, so a pause can't slip in halfway.
-assertCanAct(tx, round: RoundCode, memberId: string): Promise<void>
+// Pass req.receivedAt so work sent in time still counts if the server is slow to reach it.
+assertCanAct(tx, round: RoundCode, memberId: string, receivedAt?: number): Promise<void>
 
 // Each round's owner plugs in its own checks and settlement.
 registerRound(code: RoundCode, {
@@ -112,6 +113,16 @@ firstFailingTest(tx, submissionId): Promise<{ testCaseId; input; expected; actua
 // The only way to change a purse. Repeating a key changes nothing.
 postPurse(tx, { teamId, type, amount, key, createdBy?, note?, memberId? }): Promise<PurseTransaction>
 ```
+
+**Using the round clock.** Breaking these can deadlock or freeze the event.
+
+- Call `assertCanAct` **first** in the transaction, before locking any team or submission row.
+- Between `assertCanAct` and the commit, use only `tx` (no `pool.query`) and make no network calls.
+- `assertCanAct` checks the clock and that the member exists. Your route still checks finalist status, withdrawal and ownership.
+- `onClose` must not call anything that calls `assertCanAct`: time is up, so it would refuse.
+- `onStart` runs while the round is still `pending`, and `onClose` while it is still open.
+- A repeated submission (same `client_key`) should be looked up before `assertCanAct`, or a retry after time-up looks lost.
+- Call `registerRound` once per round, from code the API imports at start-up.
 
 | Round | Checks and settlement written by |
 |---|---|

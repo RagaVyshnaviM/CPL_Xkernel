@@ -1,6 +1,8 @@
-import { Me } from '@cpl/shared';
+import { Me, roundNames } from '@cpl/shared';
 import { useCallback, useState } from 'react';
 import { apiGet } from '../../lib/api.ts';
+import { useClock } from '../../lib/clock.ts';
+import { formatClock } from '../../lib/countdown.ts';
 import { useLive } from '../../lib/socket.ts';
 import { supabase } from '../../lib/supabase.ts';
 
@@ -23,12 +25,18 @@ export function HomePage() {
       .catch((error: Error) => setProblem(error.message));
   }, []);
   const connected = useLive('team', load);
+  const round = useClock();
 
   return (
     <main className="space-y-2 p-8">
       <h1 className="text-2xl font-bold">Coding Premier League</h1>
       <p role="status">{connected ? 'Connected' : 'Reconnecting'}</p>
       {problem && <p role="alert">{problem}</p>}
+      {round && (
+        <p data-testid="clock">
+          {roundNames[round.code]}: {round.status}, {formatClock(round.timeLeftMs)}
+        </p>
+      )}
       {me && (
         <>
           <p>{me.name}</p>

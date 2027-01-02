@@ -17,6 +17,7 @@ declare global {
   namespace Express {
     interface Request {
       ctx?: Ctx;
+      receivedAt: number; // performance.now() when the request arrived
     }
   }
 }
