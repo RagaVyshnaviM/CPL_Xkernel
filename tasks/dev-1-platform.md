@@ -92,7 +92,7 @@ Main deploys automatically to Vercel and Render, connected to Supabase.
 
 ### P10. Event-day setup and guide
 Final hosting settings and `docs/event-day.md`: a checklist for the day before, a running order, and what to do when something breaks.
-- [ ] Supabase sign-in limit raised and login sessions set to 12 hours. Password logins count against the **token** limit (`token_refresh` locally), not "sign-ups and sign-ins". A longer `jwt_expiry` also keeps signed-out tokens valid that long
+- [ ] Supabase sign-in limit raised and login sessions set to 12 hours. Check which hosted limit applies to password logins with a burst test; local Supabase does not enforce one. A longer `jwt_expiry` also keeps signed-out tokens valid that long
 - [ ] Database backup taken and a restore tried
 - [ ] The guide covers Judge0 down, API down, venue network down and a wrong purse
 

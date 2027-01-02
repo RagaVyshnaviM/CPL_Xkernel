@@ -44,6 +44,7 @@ test('the login page retries by itself when there are too many attempts', async 
   await page.getByLabel('Password').fill(password);
   await page.getByRole('button', { name: 'Sign in' }).click();
   await expect(page.getByRole('status')).toContainText('Trying again');
-  await expect(page.getByTestId('role')).toHaveText('Member');
+  // The first retry waits up to 5 seconds, so allow longer than that.
+  await expect(page.getByTestId('role')).toHaveText('Member', { timeout: 15_000 });
   expect(calls).toBe(2);
 });
