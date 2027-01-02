@@ -1,8 +1,9 @@
+import { createServer } from 'node:http';
 import { createApp } from './app.ts';
 import { config } from './config.ts';
+import { attachRealtime } from './realtime/io.ts';
 
 
-createApp().listen(config.port, (error) => {
-  if (error) throw error;
-  console.log(`API on http://localhost:${config.port}`);
-});
+const server = createServer(createApp());
+attachRealtime(server);
+server.listen(config.port, () => console.log(`API on http://localhost:${config.port}`));

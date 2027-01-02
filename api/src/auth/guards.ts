@@ -1,6 +1,6 @@
 import type { Role } from '@cpl/shared';
 import { createClient, isAuthError, isAuthRetryableFetchError } from '@supabase/supabase-js';
-import type { Request, RequestHandler } from 'express';
+import type { RequestHandler } from 'express';
 import { config } from '../config.ts';
 import { pool } from '../db/pool.ts';
 import { HttpError } from '../errors.ts';
@@ -46,9 +46,8 @@ async function verifyToken(token: string): Promise<string> {
 }
 
 // Read from the database on every request, so disabling an account works at once.
-async function loadCtx(req: Request): Promise<Ctx> {
-  const token = req.headers.authorization?.match(/^Bearer (.+)$/)?.[1];
-  if (!token) throw notSignedIn();
+export async function authenticate(token: unknown): Promise<Ctx> {
+  if (typeof token !== 'string' || !token) throw notSignedIn();
   const userId = await verifyToken(token);
 
   const { rows } = await pool.query<{
@@ -78,7 +77,7 @@ async function loadCtx(req: Request): Promise<Ctx> {
 
 function guard(allows: (ctx: Ctx) => boolean): RequestHandler {
   return async (req, _res, next) => {
-    const ctx = await loadCtx(req);
+    const ctx = await authenticate(req.headers.authorization?.match(/^Bearer (.+)$/)?.[1]);
     if (!allows(ctx)) throw new HttpError(403, 'forbidden', 'You are not allowed to do this');
     req.ctx = ctx;
     next();

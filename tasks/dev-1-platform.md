@@ -26,9 +26,9 @@ Login page, `GET /me`, the four route guards, and a script that creates test acc
 
 ### P3. Transactions, audit and live updates
 `withTx`, `audit`, `notify`, the shared error format, and Socket.IO with its three rooms.
-- [ ] Nobody can join another team's room, and participants can't join the organisers' room
-- [ ] Nothing is sent when a transaction fails
-- [ ] The browser reconnects and refetches after the connection drops
+- [x] Nobody can join another team's room, and participants can't join the organisers' room
+- [x] Nothing is sent when a transaction fails
+- [x] The browser reconnects and refetches after the connection drops
 
 **Check:** tests with two signed-in teams. Stop and start the API with a page open.
 **Needs:** P2. **Size:** medium
@@ -84,7 +84,7 @@ Main deploys automatically to Vercel and Render, connected to Supabase.
 ### P9. Audit log and organiser accounts
 `GET /admin/audit` and `/admin/organisers`.
 - [ ] Every organiser action shows who, what, when and the change
-- [ ] Only a Super Admin can create or disable organisers, and disabling takes effect at once
+- [ ] Only a Super Admin can create or disable organisers, and disabling takes effect at once (close their live connections too; rooms are only set when a socket connects)
 
 **Check:** do one action on every organiser screen and find each in the log.
 **Needs:** P3. **Size:** small

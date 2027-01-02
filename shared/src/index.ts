@@ -23,3 +23,7 @@ export const Me = z.object({
   team: z.object({ id: z.uuid(), code: z.string(), name: z.string() }).nullable(),
 });
 export type Me = z.infer<typeof Me>;
+
+/** What a live message says has changed. The browser then fetches it through the API. */
+export type Topic = 'round' | 'leaderboard' | 'purse' | 'team' | 'submission' | 'workspace' | 'oracle';
+export const SOCKET_PATH = '/api/socket.io';
